@@ -1,0 +1,8 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class Logger {
+  log(...args: any[]) { console.log('[Logger]', ...args); }
+}

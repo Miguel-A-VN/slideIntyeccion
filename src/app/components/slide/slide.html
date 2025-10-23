@@ -1,0 +1,49 @@
+<!-- src/app/slide/slide-canvas.component.html -->
+<div class="presentation-container">
+  <!-- Navigation Controls -->
+  <nav class="navigation-controls">
+    <button class="nav-btn prev-btn" (click)="prev()" [disabled]="index === 0">
+      <span class="icon">◀</span>
+      <span class="text">Anterior</span>
+    </button>
+
+    <div class="slide-indicator">
+      <span class="current-slide">{{ index + 1 }}</span>
+      <span class="separator">/</span>
+      <span class="total-slides">{{ slides.length }}</span>
+    </div>
+
+    <button class="nav-btn next-btn" (click)="next()" [disabled]="index === slides.length - 1">
+      <span class="text">Siguiente</span>
+      <span class="icon">▶</span>
+    </button>
+  </nav>
+
+  <!-- Main Slide Area -->
+  <div class="slide-viewport">
+    <div class="slide-wrapper" *ngIf="slides.length">
+      <app-slide-item [slide]="slides[index]"></app-slide-item>
+    </div>
+
+    <div class="loading-state" *ngIf="!slides.length">
+      <div class="loading-spinner"></div>
+      <p>Cargando presentación...</p>
+    </div>
+  </div>
+
+  <!-- Slide Thumbnails -->
+  <div class="thumbnails-container">
+    <div class="thumbnails-scroll">
+      <button
+        *ngFor="let s of slides; let i = index"
+        (click)="go(i)"
+        class="thumbnail-btn"
+        [class.active]="i === index"
+        [attr.aria-label]="'Ir a la diapositiva: ' + s.title"
+      >
+        <span class="thumbnail-number">{{ i + 1 }}</span>
+        <span class="thumbnail-title">{{ s.title }}</span>
+      </button>
+    </div>
+  </div>
+</div>

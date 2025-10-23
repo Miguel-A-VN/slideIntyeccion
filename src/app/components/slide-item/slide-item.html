@@ -1,0 +1,9 @@
+<!-- src/app/slide/slide-item.component.html -->
+<article class="slide-card">
+  <header class="slide-header">
+    <h2 class="slide-title">{{ slide.title }}</h2>
+  </header>
+  <div class="slide-body">
+    <div class="slide-content-wrapper" [innerHTML]="slide.content"></div>
+  </div>
+</article>
