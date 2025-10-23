@@ -1,0 +1,4 @@
+# Netlify redirects file for Angular SPA
+# This ensures all routes are handled by Angular router
+
+/*    /index.html   200
